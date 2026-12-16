@@ -48,11 +48,8 @@ namespace ProjetoMicrosservicos.ProductApi.Controllers
         }
 
         [HttpPut]
-        public async Task<ActionResult> UpdateProduct(int id, [FromBody] ProductDTO productDTO)
+        public async Task<ActionResult> UpdateProduct([FromBody] ProductDTO productDTO)
         {
-            if (productDTO.Id != id)
-                return BadRequest();
-
             if (productDTO == null)
                 return BadRequest();
 

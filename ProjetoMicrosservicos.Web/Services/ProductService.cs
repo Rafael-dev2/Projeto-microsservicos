@@ -85,7 +85,7 @@ public class ProductService : IProductService
 
         ProductViewModel productUpdated = new ProductViewModel();
 
-        using (var response = await client.PutAsJsonAsync(apiEndpoint, productsVM))
+        using (var response = await client.PutAsJsonAsync(apiEndpoint, productVM))
         {
             if (response.IsSuccessStatusCode)
             {

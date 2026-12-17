@@ -1,4 +1,9 @@
 <Solution>
-  <Project Path="ProjetoMicrosservicos.ProductApi/ProjetoMicrosservicos.ProductApi.csproj" />
-  <Project Path="ProjetoMicrosservicos.Web/ProjetoMicrosservicos.Web.csproj" Id="b0261675-380b-403f-89d1-97e99c12785a" />
+  <Folder Name="/Backend/">
+    <Project Path="ProjetoMicrosservicos.IdentityServer/ProjetoMicrosservicos.IdentityServer.csproj" Id="bb52d0aa-badd-4d4c-b98e-eb1123b996ec" />
+    <Project Path="ProjetoMicrosservicos.ProductApi/ProjetoMicrosservicos.ProductApi.csproj" />
+  </Folder>
+  <Folder Name="/Frontend/">
+    <Project Path="ProjetoMicrosservicos.Web/ProjetoMicrosservicos.Web.csproj" Id="b0261675-380b-403f-89d1-97e99c12785a" />
+  </Folder>
 </Solution>

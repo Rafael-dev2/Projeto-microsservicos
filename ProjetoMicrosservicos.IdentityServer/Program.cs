@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ProjetoMicrosservicos.IdentityServer.Configuration;
 using ProjetoMicrosservicos.IdentityServer.Data;
+using ProjetoMicrosservicos.IdentityServer.SeedDatabase;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +35,10 @@ var builderIdentityServer = builder.Services.AddIdentityServer(options =>
         .AddInMemoryClients(IdentityConfiguration.Clients)
         .AddAspNetIdentity<ApplicationUser>();
 
+builderIdentityServer.AddDeveloperSigningCredential();
+
+builder.Services.AddScoped<IDatabaseSeedInitializer, DatabaseIdentityServerInitializer>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -50,6 +55,8 @@ app.UseIdentityServer();
 
 app.UseAuthorization();
 
+SeedDatabaseIdentityServer(app);
+
 app.MapStaticAssets();
 
 app.MapControllerRoute(
@@ -59,3 +66,15 @@ app.MapControllerRoute(
 
 
 app.Run();
+
+void SeedDatabaseIdentityServer(IApplicationBuilder app)
+{
+    using (var serviceScope = app.ApplicationServices.CreateScope())
+    {
+        var initRolesUsers = serviceScope.ServiceProvider
+            .GetService<IDatabaseSeedInitializer>();
+
+        initRolesUsers.InitializeSeedRoles();
+        initRolesUsers.InitializeSeedUsers();
+    }
+}

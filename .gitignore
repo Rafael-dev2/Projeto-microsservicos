@@ -362,3 +362,4 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /ProjetoMicrosservicos.IdentityServer/tempkey.jwk
+/ProjetoMicrosservicos.IdentityServer/keys/is-signing-key-389BBF689BE1D402131AB90E89CC71D1.json

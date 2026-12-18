@@ -41,8 +41,8 @@ public class IdentityConfiguration
                 ClientId = "ProjetoMicrosservicos",
                 ClientSecrets = { new Secret("secret#secrte".Sha256()) },
                 AllowedGrantTypes = GrantTypes.Code,
-                RedirectUris = {"https://localhost:7165/signin-oidc"},
-                PostLogoutRedirectUris = { "https://localhost:7165/signout-callback-oidc" },
+                RedirectUris = {"https://localhost:7093/signin-oidc"},
+                PostLogoutRedirectUris = { "https://localhost:7093/signout-callback-oidc" },
                 AllowedScopes = new List<string>
                 {
                     IdentityServerConstants.StandardScopes.OpenId,

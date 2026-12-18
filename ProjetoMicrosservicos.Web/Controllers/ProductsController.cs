@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ProjetoMicrosservicos.Web.Models;
+using ProjetoMicrosservicos.Web.Roles;
 using ProjetoMicrosservicos.Web.Services.Interfaces;
 
 namespace ProjetoMicrosservicos.Web.Controllers
@@ -38,6 +41,7 @@ namespace ProjetoMicrosservicos.Web.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> CreateProduct(ProductViewModel productVM)
         {
             if (ModelState.IsValid)
@@ -71,6 +75,7 @@ namespace ProjetoMicrosservicos.Web.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> UpdateProduct(ProductViewModel productVM)
         {
             if (ModelState.IsValid)
@@ -83,6 +88,7 @@ namespace ProjetoMicrosservicos.Web.Controllers
         }
 
         [HttpGet]
+        [Authorize()]
         public async Task<ActionResult<IEnumerable<ProductViewModel>>> DeleteProduct(int id)
         {
             var result = await _productService.GetProductById(id);
@@ -95,6 +101,7 @@ namespace ProjetoMicrosservicos.Web.Controllers
         }
 
         [HttpPost, ActionName("DeleteProduct")]
+        [Authorize(Roles = Role.Admin)]
         public async Task<ActionResult<IEnumerable<ProductViewModel>>> DeleteConfirmed(int id)
         {
             var result = await _productService.DeleteProductById(id);

@@ -1,12 +1,15 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ProjetoMicrosservicos.ProductApi.DTOs;
+using ProjetoMicrosservicos.ProductApi.Roles;
 using ProjetoMicrosservicos.ProductApi.Services;
 
 namespace ProjetoMicrosservicos.ProductApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class ProductsController : ControllerBase
     {
         private readonly IProductService _productService;
@@ -59,6 +62,7 @@ namespace ProjetoMicrosservicos.ProductApi.Controllers
         }
 
         [HttpDelete("{id:int}")]
+        [Authorize(Roles = Role.Admin)]
         public async Task<ActionResult<ProductDTO>> DeleteProduct(int id)
         {
             var productDTO = await _productService.GetProductById(id);

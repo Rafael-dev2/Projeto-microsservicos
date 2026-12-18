@@ -1,12 +1,16 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization.Infrastructure;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ProjetoMicrosservicos.ProductApi.DTOs;
+using ProjetoMicrosservicos.ProductApi.Roles;
 using ProjetoMicrosservicos.ProductApi.Services;
 
 namespace ProjetoMicrosservicos.ProductApi.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize]
 public class CategoriesController : ControllerBase
 {
     private readonly ICategoryService _categoryService;
@@ -71,6 +75,7 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = Role.Admin)]
     public async Task<ActionResult<CategoryDTO>> DeleteCategory(int id)
     {
         var categoryDTO = await _categoryService.GetCategoryById(id);
